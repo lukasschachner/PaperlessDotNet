@@ -16,7 +16,7 @@ internal static class Routes
 	private const string _tags = "/api/tags/";
 	private const string _tasks = "/api/tasks/";
 
-	private const string _pageSize = "taskId";
+	private const string _pageSize = "page_size";
 
 	internal static class Correspondents
 	{

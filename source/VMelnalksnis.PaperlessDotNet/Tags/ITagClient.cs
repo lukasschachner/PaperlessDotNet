@@ -30,11 +30,13 @@ public interface ITagClient
 
 	/// <summary>Creates a new tag.</summary>
 	/// <param name="tag">The tag to create.</param>
+	/// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
 	/// <returns>The created tag.</returns>
-	Task<Tag> Create(TagCreation tag);
+	Task<Tag> Create(TagCreation tag, CancellationToken cancellationToken = default);
 
 	/// <summary>Deletes a tag.</summary>
 	/// <param name="id">The id of the tag to delete.</param>
+	/// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
 	/// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-	Task Delete(int id);
+	Task Delete(int id, CancellationToken cancellationToken = default);
 }

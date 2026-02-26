@@ -47,28 +47,30 @@ internal static class HttpClientExtensions
 		Uri requestUri,
 		TRequest request,
 		JsonTypeInfo<TRequest> requestTypeInfo,
-		JsonTypeInfo<TResponse> responseTypeInfo)
+		JsonTypeInfo<TResponse> responseTypeInfo,
+		CancellationToken cancellationToken = default)
 	{
 		using var response = await httpClient
-			.PostAsJsonAsync(requestUri, request,  requestTypeInfo)
+			.PostAsJsonAsync(requestUri, request, requestTypeInfo, cancellationToken)
 			.ConfigureAwait(false);
 
 		await response.EnsureSuccessStatusCodeAsync().ConfigureAwait(false);
-		return (await response.Content.ReadFromJsonAsync(responseTypeInfo).ConfigureAwait(false))!;
+		return (await response.Content.ReadFromJsonAsync(responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
 	}
 
 	internal static Task<HttpResponseMessage> PostAsJsonAsync<TValue>(
 		this HttpClient httpClient,
 		Uri requestUri,
 		TValue value,
-		JsonTypeInfo<TValue> typeInfo)
+		JsonTypeInfo<TValue> typeInfo,
+		CancellationToken cancellationToken = default)
 	{
 		// PostAsJsonAsync sends chunked data, and does not set Content-Length;
 		// Paperless interprets missing Content-Length as 0, and thus ignores any content
 		// https://github.com/aspnet/AspNetWebStack/issues/252
 		var json = JsonSerializer.Serialize(value, typeInfo);
 		var content = new StringContent(json, Encoding.UTF8, "application/json");
-		return httpClient.PostAsync(requestUri, content);
+		return httpClient.PostAsync(requestUri, content, cancellationToken);
 	}
 
 	internal static Task<HttpResponseMessage> PatchAsJsonAsync<TValue>(

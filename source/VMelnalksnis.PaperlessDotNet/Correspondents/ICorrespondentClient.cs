@@ -30,11 +30,13 @@ public interface ICorrespondentClient
 
 	/// <summary>Creates a new correspondent.</summary>
 	/// <param name="correspondent">The correspondent to create.</param>
+	/// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
 	/// <returns>The created correspondent.</returns>
-	Task<Correspondent> Create(CorrespondentCreation correspondent);
+	Task<Correspondent> Create(CorrespondentCreation correspondent, CancellationToken cancellationToken = default);
 
 	/// <summary>Deletes a correspondent.</summary>
 	/// <param name="id">The id of the correspondent to delete.</param>
+	/// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
 	/// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-	Task Delete(int id);
+	Task Delete(int id, CancellationToken cancellationToken = default);
 }
